@@ -1,0 +1,481 @@
+:root {
+  --bg: #05070b;
+  --panel: #111827;
+  --accent: #38bdf8;
+  --accent-red: #f97373;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --border-subtle: #1f2933;
+  --btn-bg: #111827;
+  --btn-bg-hover: #1f2937;
+  --btn-outline: #4b5563;
+  --danger: #f97373;
+  --success: #4ade80;
+  --radius-lg: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Pretendard',
+    'Apple SD Gothic Neo', sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #020617 0,
+    #020617 40%,
+    #020617 60%,
+    #000 100%
+  );
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.35rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header h1 span.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+header .subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: radial-gradient(circle at top left, #111827 0, #030712 60%);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75);
+}
+
+/* 홈 화면 */
+#home-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.category-card {
+  background: radial-gradient(
+    circle at top,
+    #020617 0,
+    #020617 40%,
+    #020617 70%,
+    #020617 100%
+  );
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  border: 1px solid #1f2937;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(56, 189, 248, 0.15),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.category-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+}
+
+.category-card:hover::before {
+  opacity: 1;
+}
+
+.category-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.category-badge {
+  font-size: 0.7rem;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  color: var(--text-muted);
+}
+
+.category-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.category-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+}
+
+/* 버튼 공통 */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  border-radius: 999px;
+  border: 1px solid var(--btn-outline);
+  background: var(--btn-bg);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  padding: 9px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    transform 0.08s ease, box-shadow 0.16s ease;
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+}
+
+.btn.primary:hover {
+  box-shadow: 0 16px 40px rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn.outline {
+  background: transparent;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: #6b7280;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* 테스트 화면 */
+#test-view {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.test-title {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.test-title small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.test-progress {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-bar-wrap {
+  flex: 1;
+  min-width: 100px;
+  height: 6px;
+  border-radius: 999px;
+  background: #020617;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  transition: width 0.2s ease;
+}
+
+.question-body {
+  margin-top: 10px;
+}
+
+.question-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.question-text {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answer-btn {
+  flex: 1 1 120px;
+  justify-content: center;
+}
+
+.answer-btn.positive {
+  border-color: #22c55e;
+}
+
+.answer-btn.negative {
+  border-color: #f97373;
+}
+
+.hint-text {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* 결과 화면 */
+#result-view {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.result-card {
+  background: radial-gradient(circle at top right, #020617 0, #020617 60%);
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  border: 1px solid #1f2937;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.result-card h3 {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.result-score {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.axis-vis {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed #374151;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.axis-plot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.18), #020617);
+  border: 1px solid #1f2937;
+  margin-top: 10px;
+}
+
+.axis-plot .axis-line {
+  position: absolute;
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.axis-plot .axis-line.x {
+  height: 1px;
+  width: 100%;
+  top: 50%;
+  left: 0;
+}
+
+.axis-plot .axis-line.y {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+}
+
+.axis-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #f9fafb, #38bdf8);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+  transform: translate(-50%, -50%);
+  transition: left 0.3s ease, top 0.3s ease;
+}
+
+.axis-label {
+  position: absolute;
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.axis-label.x-pos {
+  right: 6px;
+  bottom: 4px;
+}
+
+.axis-label.x-neg {
+  left: 6px;
+  bottom: 4px;
+}
+
+.axis-label.y-pos {
+  right: 6px;
+  top: 4px;
+}
+
+.axis-label.y-neg {
+  right: 6px;
+  bottom: 4px;
+}
+
+.axis-label.z {
+  left: 8px;
+  top: 6px;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 16px 14px;
+  }
+  header h1 {
+    font-size: 1.1rem;
+  }
+  .question-text {
+    font-size: 0.96rem;
+  }
+}

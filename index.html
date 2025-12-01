@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>믿음의 방 테스트</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div>
+          <h1><span class="logo-dot"></span> 믿음의 방 · Belief Interface</h1>
+          <div class="subtitle">
+            선택한 방향에 따라 달라지는 색·좌표 기반 신념 인터페이스
+          </div>
+        </div>
+        <button
+          id="go-home-btn"
+          class="btn small outline"
+          style="display: none"
+        >
+          홈으로
+        </button>
+      </header>
+
+      <main>
+        <!-- 홈 화면 -->
+        <section id="home-view" class="panel">
+          <h2 style="font-size: 1rem; margin: 0 0 4px">
+            어떤 질문의 방으로 들어갈까요?
+          </h2>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--text-muted);
+              margin: 0 0 10px;
+            "
+          >
+            아래 세 가지 유형 중에서 하나를 선택해 검사를 시작하세요. 원하면
+            여러 유형을 연속해서 진행한 뒤, 마지막에
+            <strong>3축 좌표(X, Y, Z)</strong>로 자신의 위치를 볼 수 있습니다.
+          </p>
+
+          <div class="category-grid">
+            <article class="category-card" data-type="type1">
+              <div class="category-title">
+                유형 1 · 신념 강화 & 정보 선택
+                <span class="category-badge">X축</span>
+              </div>
+              <p class="category-desc">
+                내 믿음을 강화하는 쪽으로 정보를 고르는 성향을 측정합니다.
+                “불편한 의견을 피하는가, 끝까지 내 입장을 고수하는가”에 초점을
+                둡니다.
+              </p>
+              <div class="category-meta">
+                <span class="pill">
+                  <span class="pill-dot"></span> Belief Reinforcement
+                </span>
+                <span>질문 20개 · 예/아니오</span>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="type2">
+              <div class="category-title">
+                유형 2 · 사고의 온도·색·밀도·흐름
+                <span class="category-badge">Y축</span>
+              </div>
+              <p class="category-desc">
+                새로운 정보를 만났을 때 사고가 얼마나 뜨거운지, 색이 얼마나
+                선명한지, 얼마나 단단하거나 흐르는지 등을 측정합니다.
+              </p>
+              <div class="category-meta">
+                <span class="pill">
+                  <span class="pill-dot"></span> Warm / Cool · Fluid / Rigid
+                </span>
+                <span>질문 20개 · 예/아니오</span>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="type3">
+              <div class="category-title">
+                유형 3 · 가치관 방향(🔴 vs 🔵)
+                <span class="category-badge">Z축</span>
+              </div>
+              <p class="category-desc">
+                사회·경제·권위·정체성에 대한 가치관을
+                <span style="color: #f97373">RED</span> vs
+                <span style="color: #60a5fa">BLUE</span> 축으로 기하학적으로
+                배치합니다.
+              </p>
+              <div class="category-meta">
+                <span class="pill">
+                  <span class="pill-dot"></span> 사회·경제·권위·정체성
+                </span>
+                <span>질문 12개 · 양자 선택</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="btn-row">
+            <button id="show-result-from-home" class="btn outline small">
+              이미 푼 유형 결과 보기 / 좌표 확인
+            </button>
+          </div>
+        </section>
+
+        <!-- 테스트 화면 -->
+        <section id="test-view" class="panel">
+          <div class="test-header">
+            <div class="test-title">
+              <span id="test-title-text">유형 1 · 신념 강화</span>
+              <small id="test-subtitle-text"></small>
+            </div>
+            <div style="flex: 1; display: flex; align-items: center; gap: 10px">
+              <div class="test-progress">
+                <span id="test-progress-label">1 / 10</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-body">
+            <div class="question-tag" id="question-tag">질문 유형</div>
+            <div class="question-text" id="question-text">
+              질문 내용이 여기에 표시됩니다.
+            </div>
+
+            <div class="answer-row">
+              <button class="btn answer-btn positive" id="answer-yes">
+                그렇다
+              </button>
+              <button class="btn answer-btn negative" id="answer-no">
+                아니다
+              </button>
+            </div>
+
+            <p class="hint-text" id="hint-text">
+              직감적으로 더 가까운 쪽을 선택하세요. 정답은 없습니다.
+            </p>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section id="result-view" class="panel">
+          <h2 style="font-size: 1rem; margin: 0 0 6px">나의 믿음 좌표</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0">
+            각 유형 검사의 점수가
+            <strong>X (유형1) · Y (유형2) · Z (유형3)</strong> 축으로
+            환산됩니다. 값은 -1.0~+1.0 사이로 정규화되어, 0에 가까울수록 중립에
+            가깝습니다.
+          </p>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <h3>X축 · 신념 강화 & 정보 선택 (유형 1)</h3>
+              <div class="result-score" id="score-x">—</div>
+              <p id="score-x-desc">아직 유형 1 검사를 진행하지 않았습니다.</p>
+            </div>
+
+            <div class="result-card">
+              <h3>Y축 · 사고의 온도·색·밀도·흐름 (유형 2)</h3>
+              <div class="result-score" id="score-y">—</div>
+              <p id="score-y-desc">아직 유형 2 검사를 진행하지 않았습니다.</p>
+            </div>
+
+            <div class="result-card">
+              <h3>Z축 · 가치관 방향 (유형 3)</h3>
+              <div class="result-score" id="score-z">—</div>
+              <p id="score-z-desc">아직 유형 3 검사를 진행하지 않았습니다.</p>
+            </div>
+          </div>
+
+          <div class="axis-vis">
+            <strong>3축 좌표 시각화 (단순화된 투영)</strong>
+            <div class="axis-plot">
+              <div class="axis-line x"></div>
+              <div class="axis-line y"></div>
+              <div
+                class="axis-dot"
+                id="axis-dot"
+                style="left: 50%; top: 50%"
+              ></div>
+              <div class="axis-label x-pos">+X · 신념 강화 ↑</div>
+              <div class="axis-label x-neg">-X · 개방적 수용 ↑</div>
+              <div class="axis-label y-pos">+Y · 뜨겁고 단단한 사고 ↑</div>
+              <div class="axis-label y-neg">-Y · 차분하고 유연한 사고 ↑</div>
+              <div class="axis-label z">
+                Z축(가치관 방향)은 점의 밝기로 표현됩니다.
+              </div>
+            </div>
+            <p style="margin-top: 8px">
+              점의 <strong>좌우</strong>는 X축(유형1), <strong>상하</strong>는
+              Y축(유형2), <strong>밝기</strong>는 Z축(유형3)을 나타냅니다.
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn outline small" id="back-to-home-from-result">
+              다른 유형 검사하기
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- load external JS (deferred) -->
+    <script src="main.js" defer></script>
+  </body>
+</html>
